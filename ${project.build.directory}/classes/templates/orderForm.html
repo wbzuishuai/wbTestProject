@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns = "http://www.w3.org/1999/xhtml"
+      xmlns:th = "http://www.thymeleaf.org">
+<head>
+    <title>Taco Cloud</title>
+    <link rel = "stylesheet" th:href = "@{/styles.css}" />
+</head>
+
+<body>
+
+<form method = "POST" th:action = "@{/orders}" th:object = "${tacoOrder}">
+    <h1>快来创造属于你的塔可美味！</h1>
+
+    <img th:src = "@{/images/img_taco.png}"/>
+
+    <h3>您已制作的塔可:</h3>
+    <a th:href = "@{/design}" id = "another">再做一个</a><br/>
+    <ul>
+        <li th:each = "taco : ${tacoOrder.tacos}">
+            <span th:text = "${taco.name}">塔可名称</span></li>
+    </ul>
+
+    <h3>把我的塔可大作送到……</h3>
+    <label for = "deliveryName">姓名: </label>
+    <input type = "text" th:field = "*{deliveryName}"/>
+    <span class="validationError" th:if = "${#fields.hasErrors('deliveryName')}"
+          th:errors="*{deliveryName}">收件人错误</span>
+    <br/>
+
+    <label for = "deliveryStreet">街道: </label>
+    <input type = "text" th:field = "*{deliveryStreet}"/>
+    <br/>
+
+    <label for = "deliveryCity">城市: </label>
+    <input type = "text" th:field = "*{deliveryCity}"/>
+    <br/>
+
+    <label for = "deliveryState">所在州: </label>
+    <input type = "text" th:field = "*{deliveryState}"/>
+    <br/>
+
+    <label for = "deliveryZip">邮政编码: </label>
+    <input type = "text" th:field = "*{deliveryZip}"/>
+    <br/>
+
+    <h3>支付信息</h3>
+    <label for = "ccNumber">信用卡号: </label>
+    <input type = "text" th:field = "*{ccNumber}"/>
+    <span class="validationError" th:if = "${#fields.hasErrors('ccNumber')}"
+          th:errors="*{ccNumber}">信用卡错误</span>
+    <br/>
+
+    <label for = "ccExpiration">有效期: </label>
+    <input type = "text" th:field = "*{ccExpiration}"/>
+    <br/>
+
+    <label for = "ccCVV">安全码: </label>
+    <input type = "text" th:field = "*{ccCVV}"/>
+    <br/>
+
+    <input type = "submit" value = "Submit Order"/>
+</form>
+</body>
+</html>
